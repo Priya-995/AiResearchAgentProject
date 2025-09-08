@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* AI Research Agent Design System - Dark Theme with Glassmorphism */
+@layer base {
+  :root {
+    /* Dark theme colors - HSL format */
+    --background: 240 10% 3.9%;
+    --background-secondary: 240 10% 8%;
+    --foreground: 0 0% 98%;
+
+    /* Glass morphism backgrounds */
+    --glass-primary: 240 10% 8% / 0.7;
+    --glass-secondary: 240 10% 12% / 0.8;
+    --glass-tertiary: 240 10% 15% / 0.6;
+
+    /* AI Brand Colors - Purple/Blue/Cyan Gradients */
+    --primary: 262 83% 58%;
+    --primary-variant: 249 83% 68%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 198 93% 60%;
+    --secondary-variant: 180 100% 70%;
+    --secondary-foreground: 240 10% 3.9%;
+
+    --accent: 280 100% 70%;
+    --accent-variant: 300 100% 80%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Credibility Colors */
+    --credibility-high: 142 76% 36%;
+    --credibility-medium: 48 96% 53%;
+    --credibility-low: 0 84% 60%;
+
+    /* UI Colors */
+    --card: 240 10% 8% / 0.8;
+    --card-foreground: 0 0% 98%;
+    --card-border: 240 10% 15% / 0.3;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --muted: 240 5% 26%;
+    --muted-foreground: 240 5% 64%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 10% 15% / 0.3;
+    --input: 240 10% 12% / 0.8;
+    --ring: 262 83% 58%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-variant)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-variant)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-variant)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 50%, hsl(var(--accent)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--glass-primary)), hsl(var(--glass-secondary)));
+    
+    /* Shadows and Effects */
+    --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.37);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
+    --shadow-hover: 0 20px 40px rgba(31, 38, 135, 0.5);
+
+    /* Animation Variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter overflow-x-hidden;
+    background: radial-gradient(ellipse at top, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, hsl(var(--secondary) / 0.1) 0%, transparent 50%),
+                hsl(var(--background));
+  }
+}
+
+@layer components {
+  /* Glass morphism components */
+  .glass-card {
+    @apply backdrop-blur-xl bg-card border border-card-border shadow-glass;
+  }
+  
+  .glass-input {
+    @apply backdrop-blur-xl bg-input border border-border/50 focus:border-primary/50;
+  }
+  
+  /* Gradient backgrounds */
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  /* Interactive animations */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-hover;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-glow;
+  }
+  
+  /* Credibility badges */
+  .credibility-high {
+    @apply bg-credibility-high/20 text-credibility-high border border-credibility-high/30;
+  }
+  
+  .credibility-medium {
+    @apply bg-credibility-medium/20 text-credibility-medium border border-credibility-medium/30;
+  }
+  
+  .credibility-low {
+    @apply bg-credibility-low/20 text-credibility-low border border-credibility-low/30;
+  }
+  
+  /* Animated gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+  
+  /* Loading animations */
+  .pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.8);
+    }
+  }
+  
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+@layer utilities {
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+}
